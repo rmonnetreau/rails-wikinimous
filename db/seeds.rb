@@ -7,3 +7,17 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+require 'faker'
+
+10.times do
+  Article.create(title: Faker::Lorem.sentence, content: Faker::Lorem.paragraphs(number: 5))
+end
+
+# Article.all.each do |article|
+#   rand(1..10).times do
+#     Article.create(title: Faker::Lorem.sentence, content: Faker::Lorem.paragraph.rand(0..100), parent_id: article.id)
+#   end
+# end
+
+puts "Created 10 articles"
